@@ -11,6 +11,8 @@ npm run dev
 
 Create a production build with `npm run build`.
 
-## Personal links
+## Personal details
 
-Update the `profile` object in `src/data.ts` to add an email address, GitHub profile, or LinkedIn profile. The contact form opens a prefilled email in the visitor's email app once an email address is configured.
+Contact links, GitHub usernames, and the resume URL live in `src/data.ts`. Project content is dummy data for now and can later be replaced by a backend.
+
+To show a profile photo in the hero, add `public/dhanashri.jpg`. Until then, a DM placeholder is shown.
