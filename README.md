@@ -15,4 +15,4 @@ Create a production build with `npm run build`.
 
 Contact links, GitHub usernames, and the resume URL live in `src/data.ts`. Project content is dummy data for now and can later be replaced by a backend.
 
-To show a profile photo in the hero, add `public/dhanashri.jpg`. Until then, a DM placeholder is shown.
+The hero photo is `src/assets/images/dhanashri.webp`, a cropped web version of `Dhanashri.HEIC` (Chrome cannot display HEIC). To change it, replace the WebP with another 4:5 image of the same name.

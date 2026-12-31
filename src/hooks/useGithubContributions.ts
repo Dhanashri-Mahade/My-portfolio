@@ -68,6 +68,16 @@ export function combineContributions(personal: ContributionDay[], work: Contribu
     });
 }
 
+export function toWeeks(days: ContributionDay[]) {
+  if (days.length === 0) return [];
+  const first = new Date(`${days[0].date}T00:00:00`);
+  const pad = first.getDay();
+  const cells: Array<ContributionDay | null> = [...Array.from({ length: pad }, () => null), ...days];
+  const weeks: Array<Array<ContributionDay | null>> = [];
+  for (let index = 0; index < cells.length; index += 7) weeks.push(cells.slice(index, index + 7));
+  return weeks;
+}
+
 export function activityStats(days: ContributionDay[]) {
   let activeDays = 0;
   let longest = 0;
@@ -93,6 +103,17 @@ export function activityStats(days: ContributionDay[]) {
   };
 }
 
+/** Shared by every page, so moving between Home and About does not refetch or hit the API rate limit. */
+let request: Promise<[GithubAccountData, GithubAccountData]> | null = null;
+
+function loadAccounts() {
+  request ??= Promise.all([fetchAccount(profile.githubPersonalUser), fetchAccount(profile.githubWorkUser)]).catch((error: unknown) => {
+    request = null; // let the next visit try again
+    throw error;
+  });
+  return request;
+}
+
 export function useGithubContributions() {
   const [state, setState] = useState<GithubActivityState>({
     status: "loading",
@@ -103,7 +124,7 @@ export function useGithubContributions() {
   useEffect(() => {
     let cancelled = false;
 
-    Promise.all([fetchAccount(profile.githubPersonalUser), fetchAccount(profile.githubWorkUser)])
+    loadAccounts()
       .then(([personal, work]) => {
         if (!cancelled) setState({ status: "ready", personal, work });
       })

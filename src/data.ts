@@ -1,3 +1,5 @@
+import photo from "./assets/images/dhanashri.webp";
+
 export const profile = {
   name: "Dhanashri Mahade",
   firstName: "Dhanashri",
@@ -11,7 +13,7 @@ export const profile = {
   instagram: "https://www.instagram.com/dm.root_/",
   instagramHandle: "@dm.root_",
   resumeUrl: "https://drive.google.com/file/d/1DDy2__qXXEMKlIgXDDoQs2sjq2azdW8Z/view?usp=sharing",
-  photo: "/dhanashri.jpg",
+  photo,
   githubPersonal: "https://github.com/Dhanashri-Mahade",
   githubWork: "https://github.com/DM-Mahade",
   githubPersonalUser: "Dhanashri-Mahade",
@@ -35,29 +37,28 @@ export const currently = {
 
 export const expertise = [
   {
-    icon: "◇",
+    icon: "backend",
     title: "Backend Engineering",
     description:
       "Designing dependable APIs, database schemas, and backend services with a focus on clarity, security, and performance.",
     tags: ["FastAPI", "Spring Boot", "REST APIs"],
-    featured: true,
   },
   {
-    icon: "⌘",
+    icon: "architecture",
     title: "System Architecture",
     description:
       "Building maintainable applications with thoughtful boundaries, modular design, and practical architecture.",
     tags: ["Microservices", "API Design", "MySQL"],
   },
   {
-    icon: "⌁",
+    icon: "devops",
     title: "DevOps & Linux",
     description:
       "Working across deployments, Linux servers, automation, and the operational details that keep software running.",
     tags: ["Docker", "CI/CD", "Linux"],
   },
   {
-    icon: "▣",
+    icon: "frontend",
     title: "Frontend Development",
     description:
       "Creating responsive, accessible interfaces that make complex products feel straightforward to use.",
@@ -269,32 +270,32 @@ export const education = [
 export const skillGroups = [
   {
     title: "Backend Engineering",
-    icon: "◇",
+    icon: "backend",
     skills: ["FastAPI", "Spring Boot", "Java", "Python", "REST APIs", "JWT", "Microservices"],
   },
   {
     title: "Frontend Development",
-    icon: "▣",
+    icon: "frontend",
     skills: ["React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Responsive UI"],
   },
   {
     title: "Databases & Data Design",
-    icon: "◫",
+    icon: "database",
     skills: ["MySQL", "SQL", "Schema Design", "Indexing", "Normalization"],
   },
   {
     title: "DevOps & Deployment",
-    icon: "⌁",
+    icon: "devops",
     skills: ["Docker", "GitHub Actions", "CI/CD", "Linux", "Caddy", "SSL"],
   },
   {
     title: "Operations & Monitoring",
-    icon: "◉",
+    icon: "monitoring",
     skills: ["Server Monitoring", "Log Management", "Automation", "Debugging"],
   },
   {
     title: "Tools & Collaboration",
-    icon: "⌘",
+    icon: "tools",
     skills: ["Git", "GitHub", "Postman", "Swagger", "Agile", "Documentation"],
   },
 ];

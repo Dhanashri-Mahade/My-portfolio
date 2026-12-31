@@ -1,22 +1,27 @@
-.site-header {
-  position: sticky;
-  z-index: 40;
-  top: 0;
-  height: var(--header-h);
-  border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, var(--page) 84%, transparent);
+/* The bar itself is see-through; the blur lives on the pill so that the
+   fixed command menu inside the header is not trapped by a backdrop-filter. */
+.site-header { position: sticky; z-index: 40; top: 0; height: var(--header-h); padding-top: 14px; pointer-events: none; }
+.site-header > * { pointer-events: auto; }
+.header-inner {
+  position: relative;
+  display: flex;
+  height: 60px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 8px 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
   backdrop-filter: blur(18px);
-  transition: height 180ms ease, box-shadow 180ms ease;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
 }
-.site-header.is-scrolled {
-  height: 62px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-}
-.header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 16px; }
+.is-scrolled .header-inner { border-color: var(--border-strong); box-shadow: 0 12px 34px rgba(2, 6, 23, 0.2); }
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  min-height: 44px;
+  align-items: center;
   gap: 3px;
   font-family: "DM Mono", monospace;
   font-size: 26px;
@@ -30,29 +35,23 @@
 .brand-cursor { animation: cursor-blink 1.15s steps(2, start) infinite; }
 @keyframes cursor-blink { to { visibility: hidden; } }
 
-.main-nav { display: flex; height: 100%; align-items: center; gap: 8px; }
-.nav-links { display: flex; height: 100%; align-items: center; gap: 8px; }
+.main-nav { display: flex; align-items: center; gap: 8px; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-link {
   position: relative;
   display: inline-flex;
-  height: 100%;
+  isolation: isolate;
   min-height: 44px;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 16px;
+  border-radius: 999px;
   color: var(--muted);
   font-size: 14px;
   transition: color 160ms ease;
 }
-.nav-link:hover, .nav-link.active { color: var(--text); }
-.nav-underline {
-  position: absolute;
-  right: 12px;
-  bottom: 0;
-  left: 12px;
-  height: 2px;
-  border-radius: 99px;
-  background: var(--accent);
-}
+.nav-link:hover { color: var(--text); }
+.nav-link.active { color: var(--accent); }
+.nav-underline { position: absolute; z-index: -1; inset: 0; border-radius: 999px; background: var(--accent-soft); }
 
 .icon-button {
   display: inline-grid;
@@ -60,7 +59,7 @@
   height: 44px;
   place-items: center;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 50%;
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
@@ -75,7 +74,7 @@
   gap: 8px;
   padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
   cursor: pointer;
@@ -115,7 +114,7 @@
 }
 .back-to-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
 
-.site-footer { padding-top: 48px; border-top: 1px solid var(--border); background: var(--surface-muted); }
+.site-footer { overflow: hidden; padding-top: 64px; border-top: 1px solid var(--border); background: var(--surface-muted); }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 0.8fr 1fr; gap: 40px; padding-bottom: 34px; }
 .footer-brand .brand { font-size: 22px; }
 .footer-brand > p { max-width: 320px; margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
@@ -123,7 +122,7 @@
 .footer-label { margin-bottom: 8px; color: var(--faint); font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: 0.12em; }
 .footer-links > a {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 44px;
   align-items: center;
   gap: 8px;
   color: var(--muted);
@@ -132,6 +131,19 @@
 }
 .footer-links > a:hover { color: var(--accent); }
 .footer-links > a svg { color: var(--accent); }
+.footer-wordmark {
+  padding-block: 12px 20px;
+  background: linear-gradient(180deg, var(--border-strong), transparent 95%);
+  background-clip: text;
+  color: transparent;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: min(10.4vw, 136px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
 .footer-bottom {
   display: flex;
   min-height: 56px;
@@ -166,7 +178,7 @@
   .header-desktop-actions { display: none; }
   .main-nav {
     position: absolute;
-    top: calc(var(--header-h) - 1px);
+    top: calc(100% + 8px);
     right: 0;
     left: 0;
     display: none;
@@ -174,15 +186,15 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 10px 16px 18px;
-    border-bottom: 1px solid var(--border);
-    background: var(--page);
+    padding: 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 24px;
+    background: var(--surface);
     box-shadow: 0 18px 30px rgba(0, 0, 0, 0.16);
   }
   .main-nav.is-open { display: flex; }
   .nav-links { flex-direction: column; align-items: stretch; height: auto; gap: 0; }
-  .nav-link { height: auto; min-height: 48px; padding: 0 4px; border-bottom: 1px solid var(--border); font-size: 15px; }
-  .nav-underline { right: auto; width: 28px; left: 4px; }
+  .nav-link { height: auto; min-height: 50px; padding: 0 16px; font-size: 16px; }
   .nav-mobile-actions { display: flex; gap: 8px; margin-top: 12px; }
   .footer-grid { grid-template-columns: 1.2fr 0.8fr; gap: 28px 20px; }
   .footer-brand { grid-column: 1 / -1; }

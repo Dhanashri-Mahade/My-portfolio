@@ -24,6 +24,7 @@ export function Footer() {
           <a href={`mailto:${profile.email}`}><Mail size={14} /> Email</a>
         </div>
       </div>
+      <div aria-hidden="true" className="container footer-wordmark">{profile.name}</div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Dhanashri Mahade. All rights reserved.</span>
         <span>Designed with care <Heart aria-label="love" className="footer-heart" size={13} /></span>

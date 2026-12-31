@@ -1,20 +1,29 @@
+import type { ReactNode } from "react";
+import { Reveal } from "./Reveal";
+
 export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "center",
+  action,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
-  align?: "center" | "left";
+  action?: ReactNode;
 }) {
   return (
-    <div className={`section-heading align-${align}`}>
-      {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
-      <h2>{title}</h2>
-      {description ? <p>{description}</p> : null}
-      <span aria-hidden="true" className="heading-rule" />
-    </div>
+    <Reveal className="section-heading">
+      <div>
+        {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
+        <h2>{title}</h2>
+      </div>
+      {description || action ? (
+        <div className="section-heading-side">
+          {description ? <p>{description}</p> : null}
+          {action}
+        </div>
+      ) : null}
+    </Reveal>
   );
 }

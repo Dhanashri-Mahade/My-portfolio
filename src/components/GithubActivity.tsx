@@ -1,27 +1,41 @@
 import { ExternalLink } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { profile } from "../data";
 import {
   activityStats,
   combineContributions,
+  toWeeks,
   useGithubContributions,
   type ContributionDay,
 } from "../hooks/useGithubContributions";
 
 type Tab = "work" | "personal" | "combined";
 
-function toWeeks(days: ContributionDay[]) {
-  if (days.length === 0) return [];
-  const first = new Date(`${days[0].date}T00:00:00`);
-  const pad = first.getDay();
-  const cells: Array<ContributionDay | null> = [...Array.from({ length: pad }, () => null), ...days];
-  const weeks: Array<Array<ContributionDay | null>> = [];
-  for (let index = 0; index < cells.length; index += 7) weeks.push(cells.slice(index, index + 7));
-  return weeks;
-}
-
 function formatDate(value: string) {
   return new Date(`${value}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function describe(day: ContributionDay) {
+  return `${day.count} contribution${day.count === 1 ? "" : "s"} on ${formatDate(day.date)}`;
+}
+
+/** One label per month, placed on the first week that starts in that month. */
+function monthLabels(weeks: Array<Array<ContributionDay | null>>) {
+  const labels: { column: number; text: string }[] = [];
+  let previous = "";
+  weeks.forEach((week, index) => {
+    const day = week.find((item) => item !== null);
+    if (!day) return;
+    const month = day.date.slice(0, 7);
+    if (month === previous) return;
+    previous = month;
+    const text = new Date(`${day.date}T00:00:00`).toLocaleDateString("en-US", { month: "short" });
+    const last = labels[labels.length - 1];
+    if (last && index + 1 - last.column < 3) labels.pop();
+    if (index < weeks.length - 2) labels.push({ column: index + 1, text });
+  });
+  return labels;
 }
 
 export function GithubActivity() {
@@ -38,7 +52,17 @@ export function GithubActivity() {
   }, [personal, tab, work]);
 
   const weeks = useMemo(() => toWeeks(days), [days]);
+  const months = useMemo(() => monthLabels(weeks), [weeks]);
   const stats = useMemo(() => activityStats(days), [days]);
+
+  function showTooltip(event: MouseEvent<HTMLDivElement>) {
+    const text = (event.target as HTMLElement).dataset.text;
+    if (!text) {
+      setTooltip(null);
+      return;
+    }
+    setTooltip({ x: Math.min(event.clientX + 12, window.innerWidth - 236), y: event.clientY + 14, text });
+  }
 
   useEffect(() => {
     const node = scrollRef.current;
@@ -55,20 +79,20 @@ export function GithubActivity() {
 
   return (
     <div className="github-panel">
-      <div className="github-tabs" role="tablist" aria-label="GitHub accounts">
+      <div className="github-tabs" role="group" aria-label="GitHub accounts">
         {([
           ["work", "Work"],
           ["personal", "Personal"],
           ["combined", "Combined"],
         ] as const).map(([id, label]) => (
           <button
-            aria-selected={tab === id}
+            aria-pressed={tab === id}
             className={`github-tab ${tab === id ? "active" : ""}`}
             key={id}
             onClick={() => setTab(id)}
-            role="tab"
             type="button"
           >
+            {tab === id ? <motion.span className="tab-pill" layoutId="github-tab-pill" /> : null}
             {label}
           </button>
         ))}
@@ -96,41 +120,23 @@ export function GithubActivity() {
       {status === "ready" ? (
         <>
           <div className="heatmap-scroll" ref={scrollRef}>
-            <div aria-label={`${title} contribution graph`} className="heatmap" role="img">
+            <div aria-hidden="true" className="heatmap-months">
+              {months.map((month) => <span key={month.column} style={{ gridColumnStart: month.column }}>{month.text}</span>)}
+            </div>
+            <div
+              aria-label={`${title}: ${stats.total} contributions across ${stats.activeDays} active days in the last 12 months`}
+              className="heatmap"
+              onClick={showTooltip}
+              onMouseLeave={() => setTooltip(null)}
+              onMouseOver={showTooltip}
+              role="img"
+            >
               {weeks.map((week, weekIndex) =>
                 week.map((day, dayIndex) => (
-                  <button
-                    aria-label={day ? `${day.count} contributions on ${formatDate(day.date)}` : "No day"}
+                  <i
                     className={`heatmap-cell ${day ? `level-${day.level}` : "is-empty"}`}
+                    data-text={day ? describe(day) : undefined}
                     key={`${weekIndex}-${dayIndex}`}
-                    onBlur={() => setTooltip(null)}
-                    onClick={(event) => {
-                      if (!day) return;
-                      setTooltip({
-                        x: event.clientX + 12,
-                        y: event.clientY + 12,
-                        text: `${day.count} contribution${day.count === 1 ? "" : "s"} on ${formatDate(day.date)}`,
-                      });
-                    }}
-                    onFocus={(event) => {
-                      if (!day) return;
-                      const rect = event.currentTarget.getBoundingClientRect();
-                      setTooltip({
-                        x: rect.left,
-                        y: rect.bottom + 8,
-                        text: `${day.count} contribution${day.count === 1 ? "" : "s"} on ${formatDate(day.date)}`,
-                      });
-                    }}
-                    onMouseEnter={(event) => {
-                      if (!day) return;
-                      setTooltip({
-                        x: event.clientX + 12,
-                        y: event.clientY + 12,
-                        text: `${day.count} contribution${day.count === 1 ? "" : "s"} on ${formatDate(day.date)}`,
-                      });
-                    }}
-                    onMouseLeave={() => setTooltip(null)}
-                    type="button"
                   />
                 )),
               )}

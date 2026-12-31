@@ -69,14 +69,12 @@ export function ContactPage() {
   return (
     <main>
       <PageIntro
-        label="SAY HELLO"
         title={<>Let&apos;s make something<br /><span>meaningful.</span></>}
         description="Have a project idea, a collaboration opportunity, or just want to talk software? I’d be happy to hear from you."
       />
       <section className="section container contact-layout">
         <div className="contact-sidebar">
           <div className="contact-intro">
-            <span className="eyebrow">CONTACT DETAILS</span>
             <h2>Start a conversation.</h2>
             <p>Choose the way that works best for you. I usually reply within 24–48 hours.</p>
           </div>
@@ -117,14 +115,13 @@ export function ContactPage() {
           </div>
         </div>
         <form className="contact-form" noValidate onSubmit={handleSubmit}>
-          <span className="eyebrow">SEND A MESSAGE</span>
           <h2>What’s on your mind?</h2>
           {sent ? <div className="form-success-icon"><Check size={20} /></div> : null}
           <div className="form-row">
             <label>Full name<input autoComplete="name" name="name" placeholder="Your name" required />{errors.name ? <span className="field-error">{errors.name}</span> : null}</label>
             <label>Email address<input autoComplete="email" name="email" placeholder="you@example.com" required type="email" />{errors.email ? <span className="field-error">{errors.email}</span> : null}</label>
           </div>
-          <label>Mobile number <span style={{ color: "var(--faint)", fontWeight: 400 }}>(optional)</span><input autoComplete="tel" name="mobile" placeholder="Optional" />{errors.mobile ? <span className="field-error">{errors.mobile}</span> : null}</label>
+          <label><span>Mobile number <span style={{ color: "var(--faint)", fontWeight: 400 }}>(optional)</span></span><input autoComplete="tel" name="mobile" placeholder="Optional" />{errors.mobile ? <span className="field-error">{errors.mobile}</span> : null}</label>
           <label>Subject<input name="subject" placeholder="What would you like to discuss?" required />{errors.subject ? <span className="field-error">{errors.subject}</span> : null}</label>
           <label>Message<textarea name="message" placeholder="A little context goes a long way..." required rows={6} />{errors.message ? <span className="field-error">{errors.message}</span> : null}</label>
           <button className="button button-primary form-submit" type="submit">Prepare message <Send size={15} /></button>

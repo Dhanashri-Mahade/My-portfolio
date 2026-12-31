@@ -86,8 +86,6 @@ export function CodePreview() {
           <span>TypeScript · UTF-8</span>
         </div>
       </div>
-      <span className="float-chip chip-backend">Backend</span>
-      <span className="float-chip chip-code">Full stack</span>
     </div>
   );
 }
