@@ -9,6 +9,7 @@ import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProjectDetailPage } from "./pages/ProjectDetailPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
+import { ResumePage } from "./pages/ResumePage";
 
 function PageFrame({ children }: { children: ReactNode }) {
   const reduced = usePrefersReducedMotion();
@@ -37,6 +38,7 @@ export default function App() {
           <Route element={<PageFrame><ProjectsPage /></PageFrame>} path="/projects" />
           <Route element={<PageFrame><ProjectDetailPage /></PageFrame>} path="/projects/:slug" />
           <Route element={<PageFrame><ContactPage /></PageFrame>} path="/contact" />
+          <Route element={<PageFrame><ResumePage /></PageFrame>} path="/resume" />
           <Route element={<PageFrame><NotFoundPage /></PageFrame>} path="*" />
         </Routes>
       </AnimatePresence>

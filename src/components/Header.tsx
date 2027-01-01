@@ -16,8 +16,8 @@ export function Header({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: 
 
   useEffect(() => {
     setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [location.pathname]);
+    if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.hash, location.pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);

@@ -7,8 +7,10 @@ import { GithubActivity } from "../components/GithubActivity";
 import { InterestStickers } from "../components/InterestStickers";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
+import { Seo } from "../components/Seo";
 import { SkillExplorer } from "../components/SkillExplorer";
-import { education, journey, learning, profile } from "../data";
+import { Testimonials } from "../components/Testimonials";
+import { education, journey, learning, profile, testimonials } from "../data";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
 export function AboutPage() {
@@ -19,11 +21,19 @@ export function AboutPage() {
   const lineScale = useSpring(scrollYProgress, { stiffness: 80, damping: 24 });
 
   useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    if (!hash) return;
+    const id = hash.slice(1);
+    document.getElementById(id.startsWith("skill-") ? "skills" : id)?.scrollIntoView();
   }, [hash]);
 
   return (
     <main>
+      <Seo
+        description={`${profile.name} is a ${profile.role.toLowerCase()} at ${profile.company} in ${profile.location}. Read about her journey, skills, GitHub activity, and experience.`}
+        path="/about"
+        title="About"
+        type="profile"
+      />
       <section className="container about-hero">
         <div>
           <h1>Curious by nature.<br /><span>Engineer by choice.</span></h1>
@@ -65,7 +75,7 @@ export function AboutPage() {
         <Reveal><ExperienceAccordion /></Reveal>
       </section>
 
-      <section className="section container">
+      <section className="section container" id="skills">
         <SectionHeading description="Tools I use to turn ideas into dependable, useful software." title="Skills and tools" />
         <Reveal><SkillExplorer /></Reveal>
       </section>
@@ -103,6 +113,16 @@ export function AboutPage() {
           ))}
         </div>
       </section>
+
+      {testimonials.length > 0 ? (
+        <section className="section container">
+          <SectionHeading
+            description="Sample quotes are shown until real coworker and client feedback is added."
+            title="What people say"
+          />
+          <Testimonials />
+        </section>
+      ) : null}
 
       <section className="beyond-section container"><InterestStickers /></section>
     </main>

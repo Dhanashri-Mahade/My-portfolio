@@ -14,6 +14,7 @@ export function Footer() {
         <div className="footer-links">
           <span className="footer-label">NAVIGATION</span>
           {navItems.map((item) => <Link key={item.to} to={item.to}>{item.label}</Link>)}
+          <Link to="/resume">Resume</Link>
         </div>
         <div className="footer-links">
           <span className="footer-label">ELSEWHERE</span>

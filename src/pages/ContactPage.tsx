@@ -7,12 +7,16 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Send,
 } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { PageIntro } from "../components/PageIntro";
+import { Seo } from "../components/Seo";
 import { profile } from "../data";
+import { whatsappUrl } from "../lib/resume";
 
 function CopyButton({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false);
@@ -68,6 +72,11 @@ export function ContactPage() {
 
   return (
     <main>
+      <Seo
+        description={`Contact ${profile.name} by email, phone, WhatsApp, or the message form. She is based in ${profile.location}.`}
+        path="/contact"
+        title="Contact"
+      />
       <PageIntro
         title={<>Let&apos;s make something<br /><span>meaningful.</span></>}
         description="Have a project idea, a collaboration opportunity, or just want to talk software? I’d be happy to hear from you."
@@ -98,11 +107,18 @@ export function ContactPage() {
               <a className="copy-button" href={`tel:+91${profile.mobile}`}>Call</a>
             </div>
           </div>
-          <a className="contact-info-card" href={profile.resumeUrl} rel="noreferrer" target="_blank">
+          <div className="contact-info-card">
+            <span className="contact-info-icon"><MessageCircle size={18} /></span>
+            <div><span className="footer-label">WHATSAPP</span><p>{profile.mobileDisplay}</p></div>
+            <div className="contact-actions">
+              <a className="copy-button" href={whatsappUrl()} rel="noreferrer" target="_blank">Chat</a>
+            </div>
+          </div>
+          <Link className="contact-info-card" to="/resume">
             <span className="contact-info-icon"><ExternalLink size={18} /></span>
-            <div><span className="footer-label">RESUME</span><p>View on Google Drive</p></div>
+            <div><span className="footer-label">RESUME</span><p>View resume on this site</p></div>
             <ExternalLink className="contact-external" size={15} />
-          </a>
+          </Link>
           <div className="availability-card"><span className="status-dot" /><div><strong>Open to good conversations</strong><p>Professional opportunities, collaborations, and technical discussions.</p></div></div>
           <div className="social-list">
             {socials.map((social) => (

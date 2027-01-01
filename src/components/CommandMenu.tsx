@@ -1,7 +1,7 @@
 import { Command, Moon, Search, Sun } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { profile } from "../data";
+import { profile, skillAnchor, skillGroups } from "../data";
 import type { Theme } from "../hooks/useTheme";
 
 type CommandItem = {
@@ -41,8 +41,15 @@ export function CommandMenu({
       { id: "about", label: "Go to About", action: go("/about") },
       { id: "projects", label: "Go to Projects", action: go("/projects") },
       { id: "contact", label: "Go to Contact", action: go("/contact") },
+      { id: "skills", label: "Go to Skills section", hint: "About", action: go("/about#skills") },
+      ...skillGroups.map((group) => ({
+        id: skillAnchor(group.title),
+        label: `Skills: ${group.title}`,
+        hint: group.skills.join(", "),
+        action: go(`/about#${skillAnchor(group.title)}`),
+      })),
       { id: "theme", label: `Switch to ${theme === "dark" ? "light" : "dark"} mode`, action: () => { onToggleTheme(); onClose(); } },
-      { id: "resume", label: "Open resume", action: openUrl(profile.resumeUrl) },
+      { id: "resume", label: "Open resume", action: go("/resume") },
       { id: "github-work", label: "Open work GitHub", hint: profile.githubWorkUser, action: openUrl(profile.githubWork) },
       { id: "github-personal", label: "Open personal GitHub", hint: profile.githubPersonalUser, action: openUrl(profile.githubPersonal) },
       { id: "linkedin", label: "Open LinkedIn", action: openUrl(profile.linkedin) },
@@ -96,7 +103,7 @@ export function CommandMenu({
             autoFocus
             className="command-input"
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Jump to a page or action..."
+            placeholder="Jump to a page, skill, or action..."
             value={query}
           />
         </div>

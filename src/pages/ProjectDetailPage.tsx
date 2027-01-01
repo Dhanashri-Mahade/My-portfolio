@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { ProjectVisual } from "../components/ProjectVisual";
+import { Seo } from "../components/Seo";
 import { projects } from "../data";
 
 export function ProjectDetailPage() {
@@ -10,6 +11,7 @@ export function ProjectDetailPage() {
   if (!project) {
     return (
       <main className="not-found container">
+        <Seo description="This project is not listed on the portfolio." path={`/projects/${slug ?? ""}`} title="Project not found" />
         <span className="eyebrow">PROJECT NOT FOUND</span>
         <h1>That project isn’t listed yet.</h1>
         <p>You can browse the current work and come back later.</p>
@@ -20,6 +22,7 @@ export function ProjectDetailPage() {
 
   return (
     <main>
+      <Seo description={project.summary} path={`/projects/${project.slug}`} title={project.title} />
       <section className="container detail-hero">
         <Link className="text-link" to="/projects"><ArrowLeft size={16} /> All projects</Link>
         <span className="project-category">{project.category}</span>
