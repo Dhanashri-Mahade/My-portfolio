@@ -8,6 +8,7 @@ import { Reveal } from "../components/Reveal";
 import { RotatingText } from "../components/RotatingText";
 import { ScrollStatement } from "../components/ScrollStatement";
 import { SectionHeading } from "../components/SectionHeading";
+import { Seo } from "../components/Seo";
 import { TechMarquee } from "../components/TechMarquee";
 import { profile } from "../data";
 
@@ -16,6 +17,11 @@ const BUILDS = ["reliable backend systems.", "modern web applications.", "clean,
 export function HomePage() {
   return (
     <main>
+      <Seo
+        description={`${profile.name} is a ${profile.role.toLowerCase()} in ${profile.location}. She builds backend systems with FastAPI, Flask, and Spring Boot, plus React apps, databases, and Linux deployments.`}
+        path="/"
+        title={profile.name}
+      />
       <section className="hero-section">
         <div className="container hero-grid">
           <div className="hero-copy">
@@ -28,7 +34,7 @@ export function HomePage() {
             <div className="hero-actions">
               <Link className="button button-primary" to="/contact">Let&apos;s connect <ArrowUpRight size={16} /></Link>
               <Link className="button button-secondary" to="/projects">Explore my work <ArrowRight size={16} /></Link>
-              <a className="text-link" href={profile.resumeUrl} rel="noreferrer" target="_blank">View resume <ArrowUpRight size={16} /></a>
+              <Link className="text-link" to="/resume">View resume <ArrowUpRight size={16} /></Link>
             </div>
             <div className="hero-location"><MapPin size={15} /> Based in {profile.location}</div>
           </div>

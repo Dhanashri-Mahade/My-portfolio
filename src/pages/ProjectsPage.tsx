@@ -3,7 +3,8 @@ import { useState } from "react";
 import { PageIntro } from "../components/PageIntro";
 import { ProjectCard } from "../components/ProjectCard";
 import { SectionHeading } from "../components/SectionHeading";
-import { projects } from "../data";
+import { Seo } from "../components/Seo";
+import { profile, projects } from "../data";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
 export function ProjectsPage() {
@@ -14,6 +15,11 @@ export function ProjectsPage() {
 
   return (
     <main>
+      <Seo
+        description={`Professional and personal projects by ${profile.name}, covering backend engineering, APIs, databases, and full-stack development.`}
+        path="/projects"
+        title="Projects"
+      />
       <PageIntro
         title={<>Projects built with<br /><span>purpose and care.</span></>}
         description="A collection of professional and personal projects spanning backend engineering, system architecture, and full-stack development."

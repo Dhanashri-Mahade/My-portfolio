@@ -40,6 +40,7 @@
   cursor: pointer;
   text-align: left;
 }
+.command-item small { max-width: 46%; overflow: hidden; color: var(--faint); text-overflow: ellipsis; white-space: nowrap; }
 .command-item.is-active, .command-item:hover { background: var(--accent-soft); color: var(--text); }
 .command-empty { padding: 18px 12px; color: var(--muted); }
 

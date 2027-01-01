@@ -13,6 +13,10 @@ export const profile = {
   instagram: "https://www.instagram.com/dm.root_/",
   instagramHandle: "@dm.root_",
   resumeUrl: "https://drive.google.com/file/d/1DDy2__qXXEMKlIgXDDoQs2sjq2azdW8Z/view?usp=sharing",
+  resumeFileId: "1DDy2__qXXEMKlIgXDDoQs2sjq2azdW8Z",
+  /** Set this to the live domain after deploy, without a trailing slash, so SEO tags can use full URLs. */
+  siteUrl: "",
+  whatsappMessage: "Hi Dhanashri, I found your portfolio and would like to talk.",
   photo,
   githubPersonal: "https://github.com/Dhanashri-Mahade",
   githubWork: "https://github.com/DM-Mahade",
@@ -41,7 +45,7 @@ export const expertise = [
     title: "Backend Engineering",
     description:
       "Designing dependable APIs, database schemas, and backend services with a focus on clarity, security, and performance.",
-    tags: ["FastAPI", "Spring Boot", "REST APIs"],
+    tags: ["FastAPI", "Flask", "Spring Boot", "REST APIs"],
   },
   {
     icon: "architecture",
@@ -55,7 +59,7 @@ export const expertise = [
     title: "DevOps & Linux",
     description:
       "Working across deployments, Linux servers, automation, and the operational details that keep software running.",
-    tags: ["Docker", "CI/CD", "Linux"],
+    tags: ["Docker", "Nginx", "Linux"],
   },
   {
     icon: "frontend",
@@ -271,22 +275,22 @@ export const skillGroups = [
   {
     title: "Backend Engineering",
     icon: "backend",
-    skills: ["FastAPI", "Spring Boot", "Java", "Python", "REST APIs", "JWT", "Microservices"],
+    skills: ["FastAPI", "Flask", "Spring Boot", "Java", "Python", "PHP", "REST APIs", "JWT", "Microservices"],
   },
   {
     title: "Frontend Development",
     icon: "frontend",
-    skills: ["React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Responsive UI"],
+    skills: ["React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "WordPress", "Responsive UI"],
   },
   {
     title: "Databases & Data Design",
     icon: "database",
-    skills: ["MySQL", "SQL", "Schema Design", "Indexing", "Normalization"],
+    skills: ["MySQL", "MongoDB", "SQL", "Schema Design", "Indexing", "Normalization"],
   },
   {
     title: "DevOps & Deployment",
     icon: "devops",
-    skills: ["Docker", "GitHub Actions", "CI/CD", "Linux", "Caddy", "SSL"],
+    skills: ["Docker", "GitHub Actions", "CI/CD", "Linux", "Nginx", "Caddy", "GCP", "SSL"],
   },
   {
     title: "Operations & Monitoring",
@@ -306,6 +310,49 @@ export const learning = [
   ["Linux & Infrastructure", "System administration and production operations."],
   ["DevOps & Cloud", "CI/CD, containers, and infrastructure automation."],
   ["Database Engineering", "Indexing, query performance, and data design."],
+  ["PostgreSQL", "Learning relational design, queries, and how PostgreSQL compares with MySQL."],
+];
+
+export function skillAnchor(title: string) {
+  return `skill-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
+
+export type TestimonialKind = "coworker" | "client";
+
+export type Testimonial = {
+  name: string;
+  role: string;
+  context: string;
+  kind: TestimonialKind;
+  quote: string;
+};
+
+/**
+ * Layout samples only. Replace these with real names, roles, and quotes before publishing.
+ * Leave the array empty to hide the section.
+ */
+export const testimonials: Testimonial[] = [
+  {
+    name: "Sample coworker",
+    role: "Software Developer",
+    context: "SiliconMount Tech Services",
+    kind: "coworker",
+    quote: "Sample quote for layout. Replace this with what a coworker actually said about working with Dhanashri.",
+  },
+  {
+    name: "Sample teammate",
+    role: "Project lead",
+    context: "SiliconMount Tech Services",
+    kind: "coworker",
+    quote: "Sample quote for layout. Replace this with feedback about collaboration, communication, or delivery.",
+  },
+  {
+    name: "Sample client",
+    role: "Client",
+    context: "Project work",
+    kind: "client",
+    quote: "Sample quote for layout. Replace this with what a client said about the work delivered.",
+  },
 ];
 
 export const technologyCount = new Set(skillGroups.flatMap((group) => group.skills)).size;
